@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post — Vibe</title>
+  <meta name="description" content="View a post and its comments on Vibe.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar"></nav>
+
+  <main style="padding: var(--space-lg) 0 var(--space-3xl); position:relative; z-index:1;">
+    <div class="container">
+
+      <!-- Back + Header -->
+      <div style="margin-bottom: var(--space-lg)">
+        <a href="javascript:history.back()" class="back-btn">← Back</a>
+      </div>
+
+      <!-- Post Detail -->
+      <div id="post-detail-container">
+        <div class="loading-spinner"></div>
+      </div>
+
+      <!-- Comments Section -->
+      <div id="comments-container" style="margin-top: var(--space-xl)">
+        <div class="loading-spinner"></div>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/post.js"></script>
+</body>
+</html>

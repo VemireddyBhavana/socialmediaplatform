@@ -1,0 +1,7 @@
+node_modules/
+backend/node_modules/
+backend/*.db
+backend/*.db-journal
+backend/*.db-wal
+.DS_Store
+*.log

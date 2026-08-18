@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feed — Vibe</title>
+  <meta name="description" content="Your Vibe feed — see posts from people you follow and discover new content.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar"></nav>
+
+  <main style="padding: var(--space-lg) 0 var(--space-3xl); position:relative; z-index:1;">
+    <div class="container">
+
+      <!-- Create Post -->
+      <div id="create-post-wrapper"></div>
+
+      <!-- Feed Tabs -->
+      <div class="feed-tabs">
+        <button class="tab-btn active" id="tab-global">🌎 Global</button>
+        <button class="tab-btn" id="tab-feed">👥 Following</button>
+      </div>
+
+      <!-- Posts -->
+      <div id="posts-container"></div>
+
+      <!-- Loading Indicator -->
+      <div id="feed-loading" style="display:none">
+        <div class="loading-spinner"></div>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/feed.js"></script>
+</body>
+</html>

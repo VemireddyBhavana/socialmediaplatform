@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vibe — Connect, Share, Inspire</title>
+  <meta name="description" content="Vibe is a modern social platform to share your thoughts, follow interesting people, and connect with a community.">
+  <link rel="stylesheet" href="/css/styles.css">
+  <style>
+    .hero-orb-left {
+      position: fixed;
+      bottom: -150px;
+      left: -150px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(139,92,246,0.1) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .feature-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin: var(--space-xl) 0;
+    }
+    .feature-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-full);
+      font-size: 0.825rem;
+      color: var(--text-secondary);
+      animation: float 4s ease-in-out infinite;
+    }
+    .feature-pill:nth-child(2) { animation-delay: 0.5s; }
+    .feature-pill:nth-child(3) { animation-delay: 1s; }
+    .feature-pill:nth-child(4) { animation-delay: 1.5s; }
+  </style>
+</head>
+<body>
+  <div class="hero-orb-left"></div>
+
+  <div class="auth-page">
+    <div class="auth-container" style="animation: fadeSlideIn 0.6s ease forwards">
+
+      <div class="auth-logo">
+        <h1 class="text-gradient">✦ Vibe</h1>
+        <p>Your space to connect, share, and inspire</p>
+        <div class="feature-pills">
+          <div class="feature-pill">👤 Profiles</div>
+          <div class="feature-pill">📝 Posts & Comments</div>
+          <div class="feature-pill">❤️ Likes</div>
+          <div class="feature-pill">➕ Follow</div>
+        </div>
+      </div>
+
+      <div class="card auth-card">
+        <!-- Tabs -->
+        <div class="auth-tabs">
+          <button class="auth-tab-btn active" id="login-tab">Sign In</button>
+          <button class="auth-tab-btn" id="register-tab">Create Account</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="login-identifier">Username or Email</label>
+            <input class="form-input" type="text" id="login-identifier"
+              placeholder="yourname or you@email.com" autocomplete="username" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="login-password">Password</label>
+            <input class="form-input" type="password" id="login-password"
+              placeholder="••••••••" autocomplete="current-password" required>
+          </div>
+          <div class="form-error" id="login-error"></div>
+          <button type="submit" class="btn btn-primary" id="login-btn" style="width:100%;margin-top:8px">
+            Sign In →
+          </button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="register-form" style="display:none" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="reg-username">Username</label>
+            <input class="form-input" type="text" id="reg-username"
+              placeholder="yourhandle" autocomplete="username"
+              minlength="3" maxlength="20" required>
+            <div class="form-error" id="username-error"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-email">Email</label>
+            <input class="form-input" type="email" id="reg-email"
+              placeholder="you@email.com" autocomplete="email" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-password">Password</label>
+            <input class="form-input" type="password" id="reg-password"
+              placeholder="Min. 6 characters" autocomplete="new-password"
+              minlength="6" required>
+          </div>
+          <div class="form-error" id="register-error"></div>
+          <button type="submit" class="btn btn-primary" id="register-btn" style="width:100%;margin-top:8px">
+            Create Account →
+          </button>
+        </form>
+      </div>
+
+      <p style="text-align:center;color:var(--text-muted);font-size:0.8rem;margin-top:var(--space-lg)">
+        By joining, you agree to our Terms &amp; Privacy Policy.
+      </p>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile — Vibe</title>
+  <meta name="description" content="View user profile, posts, followers and following on Vibe.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar"></nav>
+
+  <main style="padding: var(--space-lg) 0 var(--space-3xl); position:relative; z-index:1;">
+    <div class="container">
+
+      <!-- Back button -->
+      <div style="margin-bottom: var(--space-md)">
+        <a href="javascript:history.back()" class="back-btn">← Back</a>
+      </div>
+
+      <!-- Profile Header (rendered by JS) -->
+      <div id="profile-container">
+        <div class="loading-spinner"></div>
+      </div>
+
+      <!-- User Posts -->
+      <div class="section-title" style="margin-top: var(--space-xl)">Posts</div>
+      <div id="user-posts-container">
+        <div class="loading-spinner"></div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Followers/Following Modal -->
+  <div class="modal-overlay" id="follow-modal-overlay">
+    <div class="modal" id="follow-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-md)">
+        <h3 class="modal-title" id="follow-modal-title" style="margin:0">Followers</h3>
+        <button class="btn btn-ghost btn-sm" onclick="document.getElementById('follow-modal').classList.remove('visible');document.getElementById('follow-modal-overlay').classList.remove('visible')">✕</button>
+      </div>
+      <div id="follow-modal-list" style="max-height:360px;overflow-y:auto"></div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/profile.js"></script>
+  <script>
+    // Fix modal overlay click
+    document.getElementById('follow-modal-overlay').addEventListener('click', function(e) {
+      if (e.target === this) {
+        this.classList.remove('visible');
+        document.getElementById('follow-modal').classList.remove('visible');
+      }
+    });
+
+    // Override showFollowModal to also show overlay
+    const _origShowFollowModal = window.showFollowModal;
+    window.showFollowModal = function(type) {
+      document.getElementById('follow-modal-overlay').classList.add('visible');
+      _origShowFollowModal && _origShowFollowModal(type);
+    };
+  </script>
+</body>
+</html>
