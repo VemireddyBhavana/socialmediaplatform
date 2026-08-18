@@ -126,26 +126,26 @@ socialmediaplatform/
 
 | Method | Endpoint | Description | Auth Required |
 | :--- | :--- | :--- | :---: |
-| `POST` | `/api/auth/register` | Register a new user | ❌ |
-| `POST` | `/api/auth/login` | Authenticate user & receive JWT | ❌ |
-| `GET` | `/api/users/search?q=` | Search users by username | ❌ |
-| `GET` | `/api/users/:id` | Get user profile & engagement stats | ❌ |
-| `PUT` | `/api/users/:id` | Update current user's bio | ✅ |
-| `GET` | `/api/users/:id/followers` | List user's followers | ❌ |
-| `GET` | `/api/users/:id/following` | List users followed by user | ❌ |
-| `GET` | `/api/users/:id/posts` | Get all posts created by user | ❌ |
-| `GET` | `/api/posts/global` | Get all posts (global feed) | ❌ |
-| `GET` | `/api/posts/feed` | Get posts from followed users | ✅ |
-| `POST` | `/api/posts` | Create a new post | ✅ |
-| `DELETE` | `/api/posts/:id` | Delete own post | ✅ |
-| `POST` | `/api/posts/:id/like` | Like a post | ✅ |
-| `DELETE` | `/api/posts/:id/like` | Unlike a post | ✅ |
-| `GET` | `/api/posts/:id/comments` | Get comments for a post | ❌ |
-| `POST` | `/api/posts/:id/comments` | Add a comment to a post | ✅ |
-| `DELETE` | `/api/comments/:id` | Delete own comment | ✅ |
-| `POST` | `/api/follows/:id` | Follow a user | ✅ |
-| `DELETE` | `/api/follows/:id` | Unfollow a user | ✅ |
-| `GET` | `/api/follows/check/:id` | Check follow status | ✅ |
+| `POST` | `/api/auth/register` | Register a new user | No |
+| `POST` | `/api/auth/login` | Authenticate user & receive JWT | No |
+| `GET` | `/api/users/search?q=` | Search users by username | No |
+| `GET` | `/api/users/:id` | Get user profile & engagement stats | No |
+| `PUT` | `/api/users/:id` | Update current user's bio | Yes |
+| `GET` | `/api/users/:id/followers` | List user's followers | No |
+| `GET` | `/api/users/:id/following` | List users followed by user | No |
+| `GET` | `/api/users/:id/posts` | Get all posts created by user | No |
+| `GET` | `/api/posts/global` | Get all posts (global feed) | No |
+| `GET` | `/api/posts/feed` | Get posts from followed users | Yes |
+| `POST` | `/api/posts` | Create a new post | Yes |
+| `DELETE` | `/api/posts/:id` | Delete own post | Yes |
+| `POST` | `/api/posts/:id/like` | Like a post | Yes |
+| `DELETE` | `/api/posts/:id/like` | Unlike a post | Yes |
+| `GET` | `/api/posts/:id/comments` | Get comments for a post | No |
+| `POST` | `/api/posts/:id/comments` | Add a comment to a post | Yes |
+| `DELETE` | `/api/comments/:id` | Delete own comment | Yes |
+| `POST` | `/api/follows/:id` | Follow a user | Yes |
+| `DELETE` | `/api/follows/:id` | Unfollow a user | Yes |
+| `GET` | `/api/follows/check/:id` | Check follow status | Yes |
 
 ---
 
